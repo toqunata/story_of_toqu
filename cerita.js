@@ -30,7 +30,7 @@ const DAFTAR_CERITA = [
   },
   {
     num: "02",
-    locked: true,
+    locked: false,
     title: "Gelas yang Tidak Kosong",
     readTime: "6 menit baca",
     premise: "Di balik meja kasir shift dini hari, tiga bongkah es menolak mencair setiap kali layar ponsel bergetar oleh panggilan dari rumah yang sengaja dibisukan.",
@@ -52,7 +52,7 @@ const DAFTAR_CERITA = [
   },
   {
     num: "03",
-    locked: true,
+    locked: false,
     title: "Bayangan Terselip",
     readTime: "5 menit baca",
     premise: "Tekanan doktrin ayah yang sudah tiada masih mengikat gerak tubuh di dalam rumah, hingga bayangan di lantai keramik menunda langkah saat larangan lama dilanggar.",
@@ -76,7 +76,7 @@ const DAFTAR_CERITA = [
   },
   {
     num: "04",
-    locked: true,
+    locked: false,
     title: "Sebelum Suara Itu Hilang",
     readTime: "5 menit baca",
     premise: "Cinta pertama yang hanya hidup lewat telepon dan SMS polos perlahan memudar oleh waktu dan kesibukan, menyisakan kehangatan yang kian samar.",
