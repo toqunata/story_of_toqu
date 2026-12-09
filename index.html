@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Story of Toqu,, — Antologi Cerpen Jeda &amp; Kehampaan | komadua.toqu</title>
 
+  <!-- Favicon Kupu-Kupu Koma -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161514'/%3E%3Cpath d='M32 37 C24 25, 10 23, 12 35 C13 41, 22 42, 29 40 C21 44, 16 50, 21 54 C25 57, 30 49, 32 43 C34 49, 39 57, 43 54 C48 50, 43 44, 35 40 C42 42, 51 41, 52 35 C54 23, 40 25, 32 37 Z' fill='%23F5F1E8'/%3E%3Cpath d='M32 29 C30 23, 34 15, 31 11 C29 9, 27 11, 28 13 C29 15, 31 14, 31 16 C31 19, 30 24, 32 29 Z' fill='%23E11D48'/%3E%3C/svg%3E" />
+
   <!-- SEO Meta Tags -->
   <meta name="description" content="Story of Toqu oleh komadua.toqu — antologi cerita pendek, dark slice of life, dan romansa getir tentang jeda, duka tak selesai, serta ruang sunyi manusia." />
   <meta name="keywords" content="Story of Toqu, komadua.toqu, antologi cerpen, cerita pendek gelap, dark slice of life, fiksi jeda, cerita malam, romansa getir" />
@@ -26,6 +29,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
+      /* Tema Gelap (Default — Mode Malam) */
       --bg: #050507;
       --surface: #0C0C10;
       --surface-hover: #121218;
@@ -34,10 +38,44 @@
       --ash-silver: #9CA3AF;
       --text-muted: #71717A;
       --crimson: #E11D48;
+      --crimson-text: #FDA4AF;
       --crimson-glow: rgba(225, 29, 72, 0.18);
       --crimson-soft: rgba(225, 29, 72, 0.10);
       --border: #1A1A22;
       --border-hover: #2D2D3A;
+      --grain-dot: rgba(255, 255, 255, 0.03);
+      --ambient-glow: radial-gradient(circle, rgba(225, 29, 72, 0.07) 0%, rgba(156, 163, 175, 0.025) 40%, transparent 70%);
+      --title-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+      --prolog-bg: linear-gradient(90deg, rgba(225, 29, 72, 0.06) 0%, rgba(12, 12, 16, 0.4) 100%);
+      --card-active-bg: linear-gradient(135deg, rgba(225, 29, 72, 0.04) 0%, var(--surface) 45%);
+      --badge-bg: rgba(255, 255, 255, 0.06);
+      --emblem-filter: none;
+      --emblem-blend: lighten;
+    }
+
+    [data-theme="light"] {
+      /* Tema Terang (Mode Kertas Buku Sastra) */
+      --bg: #F5F1E8;
+      --surface: #EDE7DB;
+      --surface-hover: #E5DEC9;
+      --text-primary: #24211E;
+      --text-secondary: #3A3530;
+      --ash-silver: #5C554E;
+      --text-muted: #787067;
+      --crimson: #9F2B36;
+      --crimson-text: #881D27;
+      --crimson-glow: rgba(159, 43, 54, 0.14);
+      --crimson-soft: rgba(159, 43, 54, 0.08);
+      --border: #DCD3C2;
+      --border-hover: #C4B8A3;
+      --grain-dot: rgba(36, 33, 30, 0.035);
+      --ambient-glow: radial-gradient(circle, rgba(159, 43, 54, 0.045) 0%, rgba(180, 165, 140, 0.08) 45%, transparent 72%);
+      --title-shadow: none;
+      --prolog-bg: linear-gradient(90deg, rgba(159, 43, 54, 0.06) 0%, rgba(237, 231, 219, 0.7) 100%);
+      --card-active-bg: linear-gradient(135deg, rgba(159, 43, 54, 0.04) 0%, var(--surface) 55%);
+      --badge-bg: rgba(36, 33, 30, 0.06);
+      --emblem-filter: invert(1) contrast(1.05);
+      --emblem-blend: multiply;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -52,14 +90,15 @@
       padding: 0 24px;
       position: relative;
       overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
-    /* Tekstur Grain Halus & Pencahayaan Dramatis Sampul Buku */
+    /* Tekstur Grain Halus & Pencahayaan Sampul Buku */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+      background-image: radial-gradient(var(--grain-dot) 1px, transparent 0);
       background-size: 24px 24px;
       pointer-events: none;
       z-index: 0;
@@ -70,7 +109,7 @@
       position: fixed;
       top: -10%; right: -5%;
       width: 65vw; height: 65vh;
-      background: radial-gradient(circle, rgba(225, 29, 72, 0.07) 0%, rgba(156, 163, 175, 0.025) 40%, transparent 70%);
+      background: var(--ambient-glow);
       pointer-events: none;
       z-index: 0;
     }
@@ -80,7 +119,7 @@
       position: fixed;
       top: 0; left: 0;
       width: 100%; height: 2px;
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(128, 128, 128, 0.08);
       z-index: 100;
       display: none;
     }
@@ -95,9 +134,41 @@
     .container {
       max-width: 680px;
       margin: 0 auto;
-      padding: 72px 0 100px;
+      padding: 40px 0 100px;
       position: relative;
       z-index: 1;
+    }
+
+    /* Bilah Pengalih Tema di Bagian Atas */
+    .top-utility-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .theme-toggle-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ash-silver);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.25s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--crimson);
+      color: var(--text-primary);
     }
 
     /* Hero Header dengan Ilustrasi Kupu-Kupu Menyatu di Latar */
@@ -121,14 +192,17 @@
       pointer-events: none;
       z-index: 0;
       opacity: 0.88;
-      mix-blend-mode: lighten;
+      mix-blend-mode: var(--emblem-blend);
       -webkit-mask-image: radial-gradient(circle at center, black 48%, transparent 76%);
       mask-image: radial-gradient(circle at center, black 48%, transparent 76%);
+      transition: opacity 0.35s ease;
     }
     .hero-artwork img {
       width: 100%;
       height: 100%;
       object-fit: contain;
+      filter: var(--emblem-filter);
+      transition: filter 0.35s ease;
     }
 
     .header-content {
@@ -163,7 +237,7 @@
       letter-spacing: -0.02em;
       line-height: 1.02;
       color: var(--text-primary);
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+      text-shadow: var(--title-shadow);
     }
     .brand-title .comma-mark {
       color: var(--crimson);
@@ -180,7 +254,7 @@
     }
     .brand-author strong {
       color: var(--ash-silver);
-      font-weight: 400;
+      font-weight: 500;
     }
 
     /* Prolog Manifesto */
@@ -188,7 +262,7 @@
       position: relative;
       padding: 20px 24px;
       margin-bottom: 52px;
-      background: linear-gradient(90deg, rgba(225, 29, 72, 0.06) 0%, rgba(12, 12, 16, 0.4) 100%);
+      background: var(--prolog-bg);
       border-left: 2px solid var(--crimson);
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
@@ -233,7 +307,7 @@
       border-bottom-color: var(--crimson);
     }
     .tab-btn.locked {
-      opacity: 0.35;
+      opacity: 0.4;
       cursor: not-allowed;
     }
     .arc-counter {
@@ -279,17 +353,17 @@
     }
     .story-card:not(.locked-card) {
       border-left-color: var(--crimson);
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.04) 0%, var(--surface) 45%);
+      background: var(--card-active-bg);
     }
     .story-card:hover:not(.locked-card) {
       background: var(--surface-hover);
       border-color: var(--border-hover);
       border-left-color: var(--crimson);
       transform: translateX(4px);
-      box-shadow: -6px 0 20px rgba(225, 29, 72, 0.12);
+      box-shadow: -6px 0 20px var(--crimson-glow);
     }
     .story-card.locked-card {
-      opacity: 0.45;
+      opacity: 0.5;
       cursor: default;
       background: transparent;
     }
@@ -320,7 +394,7 @@
       font-weight: 500;
       letter-spacing: 0.14em;
       color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--badge-bg);
       border: 1px solid var(--border-hover);
       padding: 2px 8px;
     }
@@ -346,7 +420,7 @@
       transition: color 0.2s;
     }
     .story-card:hover:not(.locked-card) .story-title {
-      color: #FFFFFF;
+      color: var(--crimson);
     }
     .story-premise {
       font-size: 0.9rem;
@@ -403,6 +477,11 @@
       margin-bottom: 24px;
       font-size: 1.05rem;
       color: var(--text-secondary);
+      font-weight: 400;
+    }
+    [data-theme="dark"] .reader-body p,
+    :root:not([data-theme="light"]) .reader-body p {
+      font-weight: 300;
     }
     .reader-body p:first-of-type::first-letter {
       font-family: 'Cormorant Garamond', serif;
@@ -462,7 +541,7 @@
     .btn-like.liked {
       background: var(--crimson-soft);
       border-color: var(--crimson);
-      color: #FDA4AF;
+      color: var(--crimson-text);
     }
     .btn-copy {
       background: transparent;
@@ -479,7 +558,7 @@
     }
     .btn-wa:hover {
       border-color: var(--crimson);
-      color: #FDA4AF;
+      color: var(--crimson-text);
     }
 
     /* Kotak Tinggalkan Pesan (Bisikan Pembaca) */
@@ -525,7 +604,7 @@
     .btn-send-note {
       background: var(--crimson-soft);
       border-color: var(--crimson);
-      color: #FDA4AF;
+      color: var(--crimson-text);
       white-space: nowrap;
     }
     .btn-send-note:hover {
@@ -568,7 +647,7 @@
       background: var(--surface-hover);
     }
     .nav-chapter-btn:disabled {
-      opacity: 0.4;
+      opacity: 0.45;
       cursor: not-allowed;
       background: transparent;
     }
@@ -619,6 +698,7 @@
     }
 
     @media (max-width: 520px) {
+      .container { padding-top: 28px; }
       .brand-title { font-size: 2.45rem; }
       .hero-artwork { width: 175px; height: 175px; right: -12px; top: -18px; opacity: 0.75; }
       .header-content { max-width: 90%; }
@@ -634,9 +714,16 @@
   <div id="progress-container"><div id="progress-bar"></div></div>
 
   <div class="container">
+    <!-- Tombol Pengalih Tema (Mode Malam / Mode Kertas) -->
+    <div class="top-utility-bar">
+      <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Ganti tema tampilan">
+        ☀ Mode Kertas
+      </button>
+    </div>
+
     <div id="home-view">
       <header>
-        <!-- Ilustrasi Kupu-Kupu Menyatu Langsung dengan Latar Gelap -->
+        <!-- Ilustrasi Kupu-Kupu Menyatu Langsung dengan Latar -->
         <div class="hero-artwork" aria-hidden="true">
           <img id="emblem-img" src="emblem.jpg" alt="" />
         </div>
@@ -711,6 +798,29 @@
 
   <script src="cerita.js?v=4"></script>
   <script>
+    // Pengaturan Tema (Mode Malam & Mode Kertas)
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    const savedTheme = localStorage.getItem('toqu_theme');
+
+    function applyTheme(theme) {
+      if (theme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        themeToggleBtn.textContent = '☾ Mode Malam';
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        themeToggleBtn.textContent = '☀ Mode Kertas';
+      }
+    }
+
+    applyTheme(savedTheme || 'dark');
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const nextTheme = isLight ? 'dark' : 'light';
+      localStorage.setItem('toqu_theme', nextTheme);
+      applyTheme(nextTheme);
+    });
+
     // Opsional: isi URL endpoint (Formspree / Google Apps Script) jika ingin pesan masuk ke server pribadimu
     const MESSAGE_ENDPOINT = "";
 
