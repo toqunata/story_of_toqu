@@ -80,6 +80,17 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* Sembunyikan banner bawaan Google Translate agar tidak merusak estetika */
+    .goog-te-banner-frame.skiptranslate,
+    .goog-te-gadget-icon,
+    #goog-gt-tt,
+    .goog-te-balloon-frame {
+      display: none !important;
+    }
+    body {
+      top: 0 !important;
+    }
+
     body {
       background-color: var(--bg);
       color: var(--text-primary);
@@ -139,16 +150,19 @@
       z-index: 1;
     }
 
-    /* Bilah Pengalih Tema di Bagian Atas */
+    /* Bilah Utilitas Atas (Bahasa & Tema) */
     .top-utility-bar {
       display: flex;
       justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
       margin-bottom: 24px;
       position: relative;
       z-index: 5;
+      flex-wrap: wrap;
     }
 
-    .theme-toggle-btn {
+    .utility-pill {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--ash-silver);
@@ -166,7 +180,34 @@
       transition: all 0.25s ease;
     }
 
-    .theme-toggle-btn:hover {
+    .utility-pill:hover {
+      border-color: var(--crimson);
+      color: var(--text-primary);
+    }
+
+    /* Styling Dropdown Bahasa */
+    .lang-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ash-silver);
+      padding: 6px 26px 6px 12px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.25s ease;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%239CA3AF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+    }
+
+    .lang-select:hover, .lang-select:focus {
       border-color: var(--crimson);
       color: var(--text-primary);
     }
@@ -336,7 +377,7 @@
       margin-top: 4px;
     }
 
-    /* Daftar Cerita (Kartu Editorial dengan Kilau Tepi) */
+    /* Daftar Cerita */
     .story-list {
       display: flex;
       flex-direction: column;
@@ -368,7 +409,6 @@
       background: transparent;
     }
 
-    /* Label Sub-Bab, Penanda Terakhir Dibaca & Durasi Baca */
     .story-meta {
       display: flex;
       justify-content: space-between;
@@ -479,7 +519,6 @@
       color: var(--text-secondary);
       font-weight: 400;
     }
-    [data-theme="dark"] .reader-body p,
     :root:not([data-theme="light"]) .reader-body p {
       font-weight: 300;
     }
@@ -494,7 +533,7 @@
       color: var(--crimson);
     }
 
-    /* Kotak Kutipan, Like & Aksi */
+    /* Kotak Kutipan, Like & Bagikan Status WA */
     .quote-box {
       margin: 52px 0 24px;
       padding: 28px;
@@ -668,7 +707,36 @@
       font-weight: 600;
     }
 
-    /* Footer */
+    /* Navigasi Utilitas Akhir Bab (Kembali ke Atas & Daftar Bab) */
+    .reader-bottom-utils {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+      gap: 12px;
+    }
+
+    .util-link-btn {
+      background: none;
+      border: none;
+      color: var(--ash-silver);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 6px 0;
+      transition: color 0.2s;
+    }
+
+    .util-link-btn:hover {
+      color: var(--crimson);
+    }
+
+    /* Footer (Tanpa Ekspos Nomor WA Pribadi) */
     footer {
       margin-top: 84px;
       padding-top: 32px;
@@ -697,6 +765,15 @@
       color: var(--crimson);
     }
 
+    /* Elemen Tersembunyi untuk Engine Google Translate */
+    #google_translate_element {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+
     @media (max-width: 520px) {
       .container { padding-top: 28px; }
       .brand-title { font-size: 2.45rem; }
@@ -712,18 +789,25 @@
 <body>
 
   <div id="progress-container"><div id="progress-bar"></div></div>
+  <div id="google_translate_element"></div>
 
   <div class="container">
-    <!-- Tombol Pengalih Tema (Mode Malam / Mode Kertas) -->
+    <!-- Bilah Atas: Pilihan Bahasa & Pengalih Tema -->
     <div class="top-utility-bar">
-      <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Ganti tema tampilan">
+      <select class="lang-select" id="language-switcher" aria-label="Pilih bahasa">
+        <option value="id">ID • Indonesia</option>
+        <option value="en">EN • English</option>
+        <option value="ja">JA • 日本語</option>
+        <option value="ko">KO • 한국어</option>
+      </select>
+
+      <button type="button" class="utility-pill" id="theme-toggle-btn" aria-label="Ganti tema tampilan">
         ☀ Mode Kertas
       </button>
     </div>
 
     <div id="home-view">
       <header>
-        <!-- Ilustrasi Kupu-Kupu Menyatu Langsung dengan Latar -->
         <div class="hero-artwork" aria-hidden="true">
           <img id="emblem-img" src="emblem.jpg" alt="" />
         </div>
@@ -755,7 +839,7 @@
     </div>
 
     <div id="reader-view">
-      <button class="back-btn" onclick="closeStory()">← Kembali ke Awal</button>
+      <button class="back-btn" onclick="closeStory()">← Kembali ke Daftar Bab</button>
       <div class="reader-chapter" id="reader-chapter"></div>
       <h1 class="reader-title" id="reader-title"></h1>
       <div class="reader-body" id="reader-body"></div>
@@ -765,7 +849,7 @@
         <div class="action-row">
           <button class="btn btn-like" id="like-btn" onclick="toggleLike()">♡ Terasa <span id="like-count">0</span></button>
           <button class="btn btn-copy" id="copy-btn" onclick="copyQuote()">Salin Kutipan</button>
-          <a class="btn btn-wa" id="wa-story-btn" href="#" target="_blank" rel="noopener">Kirim WA ↗</a>
+          <a class="btn btn-wa" id="wa-share-btn" href="#" target="_blank" rel="noopener">Bagikan ke WA ↗</a>
         </div>
       </div>
 
@@ -785,19 +869,47 @@
         <button class="nav-chapter-btn prev" id="prev-chapter-btn"></button>
         <button class="nav-chapter-btn next" id="next-chapter-btn"></button>
       </div>
+
+      <!-- Navigasi Utilitas Bawah Bab -->
+      <div class="reader-bottom-utils">
+        <button type="button" class="util-link-btn" onclick="closeStory()">← Semua Daftar Bab</button>
+        <button type="button" class="util-link-btn" onclick="scrollToTop()">↑ Kembali ke Atas</button>
+      </div>
     </div>
 
     <footer>
       <div>Tidak semua yang pergi meninggalkan titik.</div>
       <div class="social-links">
-        <a id="wa-footer-link" href="#" target="_blank" rel="noopener">WhatsApp</a>
         <a id="ig-footer-link" href="#" target="_blank" rel="noopener">Instagram</a>
       </div>
     </footer>
   </div>
 
+  <!-- Google Translate Script -->
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'id',
+        includedLanguages: 'id,en,ja,ko',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
   <script src="cerita.js?v=4"></script>
   <script>
+    // Pengaturan Bahasa
+    const langSwitcher = document.getElementById('language-switcher');
+    langSwitcher.addEventListener('change', function() {
+      const targetLang = this.value;
+      const combo = document.querySelector('.goog-te-combo');
+      if (combo) {
+        combo.value = targetLang;
+        combo.dispatchEvent(new Event('change'));
+      }
+    });
+
     // Pengaturan Tema (Mode Malam & Mode Kertas)
     const themeToggleBtn = document.getElementById('theme-toggle-btn');
     const savedTheme = localStorage.getItem('toqu_theme');
@@ -845,12 +957,10 @@
     let currentStoryIndex = 0;
 
     document.getElementById('prolog-text').textContent = PROFIL.prolog;
-    document.getElementById('wa-footer-link').href = `https://wa.me/${PROFIL.nomorWA}?text=${encodeURIComponent("Halo komadua.toqu, aku baru saja membaca arsip Story of Toqu...")}`;
     const igLink = document.getElementById('ig-footer-link');
     igLink.href = `https://instagram.com/${PROFIL.usernameIG}`;
     igLink.textContent = `@${PROFIL.usernameIG}`;
 
-    // Hitung jumlah bab yang sudah terbit (tidak terkunci & ada isinya)
     const publishedCount = DAFTAR_CERITA.filter(s => !s.locked && s.content && s.content.length > 0).length;
     document.getElementById('arc-counter').textContent = `${String(publishedCount).padStart(2, '0')} / ${DAFTAR_CERITA.length} Terbit`;
 
@@ -889,8 +999,6 @@
       const count = parseInt(localStorage.getItem(countKey) || '0', 10);
 
       const likeBtn = document.getElementById('like-btn');
-      const likeCountEl = document.getElementById('like-count');
-      likeCountEl.textContent = count > 0 ? `(${count})` : '';
       if (isLiked) {
         likeBtn.classList.add('liked');
         likeBtn.innerHTML = `♥ Terasa <span id="like-count">${count > 0 ? `(${count})` : ''}</span>`;
@@ -923,17 +1031,20 @@
       const story = DAFTAR_CERITA[index];
       localStorage.setItem('toqu_last_read', story.num);
 
+      const activeQuote = story.quote || `“${story.premise}”`;
+
       document.getElementById('reader-chapter').textContent = `Arc I • Bab ${story.num}`;
       document.getElementById('reader-title').textContent = story.title;
       document.getElementById('reader-body').innerHTML = story.content.map(p => `<p>${p}</p>`).join('');
-      document.getElementById('reader-quote').textContent = story.quote || `“${story.premise}”`;
+      document.getElementById('reader-quote').textContent = activeQuote;
 
       document.getElementById('reader-note-input').value = '';
       document.getElementById('note-feedback').textContent = '';
       updateLikeUI(story.num);
 
-      const waMsg = `Halo komadua.toqu, aku baru selesai membaca Bab ${story.num} (${story.title}) di Story of Toqu...`;
-      document.getElementById('wa-story-btn').href = `https://wa.me/${PROFIL.nomorWA}?text=${encodeURIComponent(waMsg)}`;
+      // Direct WhatsApp Share (Tanpa Nomor Pribadi — langsung buka menu pilih kontak / Status WA)
+      const shareText = `${activeQuote}\n\n— Bab ${story.num}: ${story.title}\nStory of Toqu,, (@${PROFIL.usernameIG})\n${window.location.href}`;
+      document.getElementById('wa-share-btn').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
 
       // Atur Tombol Bab Sebelumnya
       const prevBtn = document.getElementById('prev-chapter-btn');
@@ -979,6 +1090,10 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function copyQuote() {
       const quote = document.getElementById('reader-quote').textContent;
       const formatted = `${quote}\n— Story of Toqu,, (@${PROFIL.usernameIG})`;
@@ -1001,7 +1116,6 @@
         return;
       }
 
-      // Simpan arsip catatan lokal di browser pembaca
       const savedNotes = JSON.parse(localStorage.getItem('toqu_reader_notes') || '[]');
       savedNotes.push({
         bab: story.num,
@@ -1023,9 +1137,7 @@
               waktu: new Date().toISOString()
             })
           });
-        } catch (err) {
-          // Tetap beri konfirmasi ramah pada pembaca
-        }
+        } catch (err) {}
       }
 
       inputEl.value = '';
