@@ -97,7 +97,7 @@ const DAFTAR_CERITA = [
       "Sena meletakkan ponsel itu kembali ke dalam laci. Ia mencoba mengingat bagaimana bunyi tawa Naya saat sedang menahan geli di ujung telepon dulu, tetapi yang tersisa hanyalah rasa hangat yang samar—seperti sisa cahaya sore yang sudah tenggelam di balik gedung-gedung, diingat maknanya, namun perlahan kehilangan bentuknya."
     ]
   },
-{
+  {  
     num: "05",
     locked: false,
     title: "Draf yang Tidak Tersimpan",
