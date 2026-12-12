@@ -97,12 +97,36 @@ const DAFTAR_CERITA = [
       "Sena meletakkan ponsel itu kembali ke dalam laci. Ia mencoba mengingat bagaimana bunyi tawa Naya saat sedang menahan geli di ujung telepon dulu, tetapi yang tersisa hanyalah rasa hangat yang samar—seperti sisa cahaya sore yang sudah tenggelam di balik gedung-gedung, diingat maknanya, namun perlahan kehilangan bentuknya."
     ]
   },
-  {
+{
     num: "05",
-    locked: true,
+    locked: false,
     title: "Draf yang Tidak Tersimpan",
+    readTime: "8 menit baca",
     premise: "Naskah pengakuan yang ditulis sepanjang malam menguap dari layar kosong, hanya menyisakan dua tanda baca yang menolak dihapus.",
-    content: []
+    quote: "“Kami tumbuh dari rahim yang sama, tetapi dibesarkan oleh jarak yang membuat sapaan terasa seperti basa-basi orang asing—hingga maut datang memaksa kami sadar bahwa waktu untuk saling mengenal sudah habis.”",
+    content: [
+      "Pukul setengah dua dini hari di kamar kos lantai dua yang berjarak tiga blok dari Simpang Jembatan Besi, cahaya layar laptop itu tampak seperti satu-satunya benda yang masih bernapas. Di luar jendela, kabut tipis selepas hujan menggantung rendah di atas atap seng tetangga, meredam suara jalanan menjadi dengung panjang yang membuat kepala Ardi terasa penuh dan berisik.",
+      "Ia menatap kursor hitam yang berkedip pelan di tengah halaman dokumen kosong. Jemarinya bertumpu di atas papan ketik, dingin dan sedikit gemetar. Ada rasa sesak yang sudah ia telan bertahun-tahun—bukan jenis duka yang meledak dalam tangis, melainkan endapan kesal, kecewa, dan lelah yang menumpuk pelan sejak masa kecil.",
+      "Ardi dan kakak laki-lakinya—bagian dari keluarga yang sejak lama terpisah oleh jarak kota dan kesibukan masing-masing—memang terikat oleh darah yang sama, tetapi tumbuh seperti dua pohon yang ditanam di halaman berbeda. Sejak kecil mereka jarang berbagi kamar, jarang berbagi meja makan, dan ketika keduanya sama-sama menginjak usia dewasa, jarak itu mengeras menjadi tembok kecanggungan yang tidak pernah ada yang berani merobohkannya.",
+      "Obrolan di antara mereka tidak pernah lebih dalam dari sekadar kabar formal saat hari raya atau pesan singkat menanyakan apakah orang tua di kampung sudah dikirimi uang bulan ini. Tidak pernah ada pertanyaan tentang bagaimana mereka bertahan hidup di kota masing-masing, tidak pernah ada pelukan saat salah satu jatuh, dan tidak pernah ada ruang untuk mengeluh tanpa merasa sedang membebani.",
+      "Malam itu, di tengah himpitan masalah hidup yang sedang mencekik Ardi—utang yang menumpuk, pekerjaan yang nyaris runtuh, dan rasa sendirian yang tidak punya tempat pulang—ia justru merasa begitu marah kepada kakaknya. Ada satu pengandaian getir yang terus berputar di kepalanya seperti kaset rusak: seandainya saja sejak dulu kakaknya mau sedikit lebih peduli, seandainya saja ia mau berperan lebih hangat sebagai saudara tua yang bisa diajak bicara, apakah hidup Ardi akan seberantakan hari ini?",
+      "Perasaan itu terasa begitu akrab, seolah ia pernah mengalami malam yang persis sama sebelumnya—sebuah déjà vu yang menekan pelipis. Tanpa berpikir panjang, Ardi mulai mengetik.",
+      "Awalnya hanya satu kalimat pendek. Lalu berubah menjadi dua paragraf. Kemudian tumpah tanpa kendali.",
+      "Ia menuliskan semuanya di layar itu: tentang betapa kesepiannya ia tumbuh tanpa sosok saudara yang bisa diandalkan, tentang rasa iri setiap kali melihat orang lain bisa pulang dan bercerita kepada kakaknya tanpa rasa canggung, tentang betapa marahnya ia karena ikatan darah di antara mereka terasa tidak lebih berguna daripada nama yang tercantum di kartu keluarga. Jemarinya menghantam tombol huruf demi huruf dengan napas memburu, seolah malam itu ia sedang mengadili seluruh keluarganya di atas kertas digital.",
+      "\"Kenapa kita harus jadi dewasa dengan cara seasing ini?\" tulisnya di bagian tengah halaman, dengan mata yang mulai panas dan buram oleh air mata yang tertahan. \"Kalau saja dulu kamu mau sedikit lebih baik, kalau saja kamu tidak selalu menutup diri di balik kesibukanmu sendiri, mungkin aku tidak akan tersesat sejauh ini sendirian.\"",
+      "Ia terus menulis sampai berlembar-lembar. Semua unek-unek, penyesalan, amarah, hingga pengakuan bahwa di balik semua rasa kesalnya ia sebenarnya hanya ingin memiliki kakak yang benar-benar hadir—semuanya ia tumpahkan sampai dadanya terasa kosong melompong. Di ujung kalimat terakhir, Ardi membubuhkan dua tanda koma secara berurutan, berniat melanjutkannya lagi setelah menarik napas.",
+      "Kelopak matanya terasa begitu berat. Kepalanya perlahan terkulai ke samping, bersandar pada tepi meja kayu yang dingin di sebelah laptop.",
+      "Entah berapa lama ia terpejam, tetapi ketika Ardi tersentak bangun, cahaya pucat fajar sudah merembes masuk melalui celah gorden jendela. Lehernya terasa kaku, dan udara kamar terasa menggigil.",
+      "Ardi segera menegakkan punggung, menatap layar laptopnya yang masih menyala.",
+      "Napasnya tercekat.",
+      "Halaman dokumen itu putih bersih. Kosong total. Tidak ada satu pun paragraf amarah yang ia tulis sepanjang malam. Tidak ada satu pun kalimat pengakuan. Tidak ada jejak riwayat penyuntingan, seolah seluruh emosi yang menguras tenaganya semalam hanya berlangsung di dalam batas tipis antara kesadaran dan mimpi.",
+      "Di bagian paling tengah layar putih yang kosong itu, hanya tertinggal dua tanda baca kecil yang hitam pekat: dua tanda koma yang sejajar.",
+      "Ardi menggerakkan jari telunjuknya, menekan tombol Backspace berulang kali untuk menghapusnya. Namun tanda baca itu tidak bergeming. Kursor hitam di sebelahnya berhenti berkedip—membeku kaku di tengah layar. Bersamaan dengan itu, suara kokok ayam di kejauhan dan deru motor pertama yang melintas di arah Simpang Jembatan Besi mendadak terpotong sunyi. Debu-debu halus yang menari di berkas cahaya pagi kamar itu berhenti melayang di udara, menggantung diam seolah seluruh dunia sedang menahan napas sebelum menjatuhkan kabar terburuk.",
+      "Tiga detik yang hening dan dingin.",
+      "Tiba-tiba, kursor di layar kembali berkedip normal, dan layar ponsel Ardi di atas meja bergetar hebat memecah kesunyian kamar.",
+      "Nama ibunya muncul di layar panggilan masuk. Dengan tangan yang mendadak dingin, Ardi menggeser tombol hijau—dan suara tangis pecah di seberang sambungan, mengabarkan bahwa kereta terakhir dari arah timur baru saja mengalami kecelakaan di perlintasan Simpang Jembatan Besi, dan kakaknya berada di dalam gerbong paling depan.",
+      "Ponsel itu terlepas dari genggaman Ardi, jatuh menghantam lantai kamar. Pandangannya kembali tertuju pada layar laptop yang kosong tanpa naskah—menyadari dengan ngilu bahwa semua kemarahan dan pengandaian yang ia tulis semalam kini tidak akan pernah punya alamat untuk dikirimkan, dan jarak di antara mereka baru saja dikunci mati oleh waktu."
+    ]
   },
   {
     num: "06",
