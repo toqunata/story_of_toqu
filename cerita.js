@@ -1,5 +1,4 @@
 const PROFIL = {
-  nomorWA: "62895702812727", // Ganti dengan nomor WhatsApp aktifmu (format 628xxx)
   usernameIG: "komadua.toqu",
   prolog: "Ada hal-hal di dunia ini yang tidak pernah benar-benar selesai—mereka hanya berhenti sejenak di tengah kalimat, menggantung di antara dua napas, menunggu seseorang yang cukup berani untuk membacanya sampai habis."
 };
